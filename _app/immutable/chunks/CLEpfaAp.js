@@ -1,1 +1,0 @@
-var e={side:4096,heights:2048,stone:1024,painted:1,person:32},t={side:256,heights:1024,stone:512,painted:.5,person:24},n={...e};function r(r){Object.assign(n,r?t:e)}export{n,r,e as t};

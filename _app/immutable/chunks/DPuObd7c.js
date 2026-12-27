@@ -1,0 +1,1 @@
+var e={side:4096,heights:2048,stone:1024,painted:1,person:32,shade:2048},t={side:256,heights:1024,stone:512,painted:.5,person:24,shade:1536},n={pocket:{...t,stone:256,person:16,shade:1024},bare:{side:128,heights:512,stone:128,painted:.25,person:16,shade:512}},r={...e};function i(i,a){Object.assign(r,a?n[a]:i?t:e)}export{r as n,i as r,e as t};
