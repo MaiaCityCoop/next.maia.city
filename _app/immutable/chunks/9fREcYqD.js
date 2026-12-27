@@ -1,4 +1,4 @@
-import{n as e}from"./BLXQ4ufn.js";import{Zn as t}from"./BK18iPPK.js";import{n,o as r,t as i}from"./BrWahUic.js";import{a,r as o}from"./186aBU4u.js";var s=e({faces:()=>f,wall:()=>u}),c=`void bricks(float u, float v)`,l=`${c} {
+import{n as e}from"./BLXQ4ufn.js";import{Zn as t}from"./BK18iPPK.js";import{n,o as r,t as i}from"./Bfliw9BV.js";import{a,r as o}from"./186aBU4u.js";var s=e({faces:()=>f,wall:()=>u}),c=`void bricks(float u, float v)`,l=`${c} {
 	float row = floor(v / uBrick.y);
 	float shift = mod(row, 2.0) * uBrick.z * uBrick.x;
 	float mortar = max(bars(v, uBrick.y, uJoint.x, fPx.y), bars(u + shift, uBrick.x, uJoint.y, fPx.x));
