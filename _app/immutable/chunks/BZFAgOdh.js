@@ -151,6 +151,10 @@ Green greenOf(vec2 p, int window, float step_) {
 	float way = texelFetch(uGreen, ivec3(ivec2(floor(p / step_)) & 255, window * 2 + 1), 0).a;
 	return Green(look.r * 4.0 - 2.0, look.g, look.b, look.a, kind.rgb, way);
 }
+ 
+float knownGreen(float across, float along, float edge) {
+	return (1.0 - smoothstep(0.9, 0.98, max(abs(across), abs(along)))) * smoothstep(-1.9, -1.0, edge);
+}
 Green greenAt(vec2 p) {
 	vec2 a = abs(p - uGreenAt[0]) / ${(I[0]*256*.5).toFixed(1)};
 	vec2 b = abs(p - uGreenAt[1]) / ${(I[1]*256*.5).toFixed(1)};
@@ -166,6 +170,19 @@ Green greenAt(vec2 p) {
 		g.shade = mix(g.shade, h.shade, t);
 		g.kind = mix(g.kind, h.kind, t);
 	}
+	return g;
+}
+ 
+Green lawnAt(vec2 p) {
+	Green g = greenAt(p);
+	vec2 off = (p - uGreenAt[2]) / ${(I[2]*256*.5).toFixed(1)};
+	float known = knownGreen(off.x, off.y, g.edge);
+	g.edge = mix(2.0, g.edge, known);
+	g.wear *= known;
+	g.damp *= known;
+	g.shade *= known;
+	g.kind = mix(vec3(0.45, 0.0, 0.0), g.kind, known);
+	if (known < 0.5) g.mow = 0.0;
 	return g;
 }
 `,R={uLamp:{value:new s(0,1,0)}};function ke(e,n){let{value:r}=R.uLamp,i=e.parent;for(let e of i?.children??[])if(e instanceof t&&e.castShadow){r.copy(e.position).sub(e.target.position).normalize();return}r.set(...n.sun.dir)}var z={wider:1.37,turn:[.62,.7846],off:.37},Ae=7.3,B=[.42,.58],V=e=>e.toFixed(4),je=`
@@ -531,7 +548,7 @@ vec3 soil(vec2 p, float px, float damp) {
 
 void growTurf(vec3 at, vec3 up) {
 	vec2 p = at.xz;
-	Green g = greenAt(p);
+	Green g = lawnAt(p);
 	Sward s = swardAt(p, g);
 	float d = distance(at, uMeadowEye);
 	vec2 wide = fwidth(p);
