@@ -1,0 +1,13 @@
+{
+  "rust_version": "1.100.1",
+  "rust_commit": "20ddd01716a87c0fcf06ae4752d85a4abc15bcdf",
+  "library_set": "4c440a0439da8a29da36e13e75b5ca292158334d27e83ba0e75321df4b0c2af8",
+  "sysroot_artifacts": 474,
+  "assets": {
+    "codec": { "path": "assets/codec.wasm", "raw_bytes": 159174, "gzip_bytes": 159174 },
+    "analyse": { "path": "assets/analyse.wasm.gz", "digest": "425663c231c489b0d8e88c70c820b766a23d6c19f35e6fd41c573ab9e0e7d861", "raw_bytes": 116981743, "gzip_bytes": 24387629 },
+    "emit": { "path": "assets/emit.wasm.gz", "digest": "8d9791628c479d75be88756eee2d2c50a6e3c7ab0b6843340cef824c8aa4d7ba", "raw_bytes": 10061184, "gzip_bytes": 1877798 },
+    "link": { "path": "assets/link.wasm.gz", "digest": "524580be949c62a934f0808205b11ffc92f5fb5c2a047e6840891842764cf0af", "raw_bytes": 14238246, "gzip_bytes": 2905777 },
+    "sysroot": { "path": "assets/sysroot.bundle.gz", "digest": "4c440a0439da8a29da36e13e75b5ca292158334d27e83ba0e75321df4b0c2af8", "raw_bytes": 103862245, "gzip_bytes": 34955599 }
+  }
+}
