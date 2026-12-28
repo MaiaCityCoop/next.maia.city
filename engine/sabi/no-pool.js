@@ -1,0 +1,1 @@
+self.Worker = undefined;
