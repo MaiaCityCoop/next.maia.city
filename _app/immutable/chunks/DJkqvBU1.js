@@ -1,0 +1,1 @@
+import{n as e}from"./D7VCRJzl.js";var t=async t=>(await e(`blob.url`,{hash:t})).url,n=async e=>window.open(await t(e),`_blank`,`noopener`);export{n,t};
