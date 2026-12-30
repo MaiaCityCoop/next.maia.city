@@ -360,6 +360,9 @@ function __wbg_get_imports() {
             const ret = arg0.createView(arg1);
             return ret;
         }, arguments); },
+        __wbg_destroy_850d580fdc17a0f5: function(arg0) {
+            arg0.destroy();
+        },
         __wbg_destroy_8a62fca90b215bdb: function(arg0) {
             arg0.destroy();
         },
