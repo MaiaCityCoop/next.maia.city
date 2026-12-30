@@ -311,6 +311,9 @@ function __wbg_get_imports() {
             const ret = arg0.createView(arg1);
             return ret;
         }, arguments); },
+        __wbg_destroy_8a62fca90b215bdb: function(arg0) {
+            arg0.destroy();
+        },
         __wbg_document_57ebcbd4f26217d1: function(arg0) {
             const ret = arg0.document;
             return isLikeNone(ret) ? 0 : addToExternrefTable0(ret);
