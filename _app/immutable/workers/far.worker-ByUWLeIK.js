@@ -1,0 +1,3 @@
+(function(){async function e({script:e,wasm:t}){let n=await import(
+/* @vite-ignore */
+e);return await n.default({module_or_path:t}),n}let t=null;self.onmessage=async({data:n})=>{let r={};try{t??=e(n.files);let i=(await t).Far.of(n.corners,n.faces);r.levels={corners:i.corners(),faces:i.faces(),cells:i.cells(),off:i.off()},i.free()}catch(e){r.error=e instanceof Error?e.message:String(e)}self.postMessage(r)}})();
